@@ -1,0 +1,17 @@
+/* Cores da identidade visual original e comportamento global de navegação. */
+:root {
+    --brand-navy: #07182c;
+    --brand-blue: #006ce6;
+    --brand-lime: #8dc63f;
+    --brand-gray: #f1f5f9;
+    --header-height: 68px;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 8px);
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

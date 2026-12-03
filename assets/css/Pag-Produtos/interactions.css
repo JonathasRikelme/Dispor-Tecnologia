@@ -1,0 +1,98 @@
+/* Estados visuais e acessibilidade das interações do catálogo. */
+#categoryTabs .category-tab,
+[data-pricing-mode],
+[data-processor-filter],
+[data-filter-ram],
+[data-reset-filters],
+#catalogSearchInput,
+[data-price-range] {
+    transition:
+        color 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        outline-color 180ms ease;
+}
+
+#productCatalogGrid article {
+    cursor: pointer;
+    transition:
+        box-shadow 220ms ease,
+        border-color 220ms ease;
+}
+
+/* Mantém a badge acima da imagem quando o card ganha movimento via GSAP. */
+#productCatalogGrid .product-card-badge {
+    z-index: 2;
+}
+
+#productCatalogGrid article:focus-visible {
+    outline: 3px solid rgb(0 119 230 / 35%);
+    outline-offset: 3px;
+}
+
+#productCatalogGrid article.is-filtered-out,
+#productCatalogGrid article.is-hidden-by-pagination {
+    display: none !important;
+}
+
+.product-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0 20px;
+}
+
+.product-pagination[hidden] {
+    display: none;
+}
+
+.product-pagination__dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #cbd5e1;
+    cursor: pointer;
+    transition: background-color 180ms ease;
+}
+
+.product-pagination__dot:hover {
+    background: #64748b;
+}
+.product-pagination__dot[aria-current="page"] {
+    width: 24px;
+    border-radius: 999px;
+    background: #0f172a;
+}
+.product-pagination__dot:focus-visible {
+    outline: 2px solid #0077e6;
+    outline-offset: 3px;
+}
+
+#productDetailModal.is-closing {
+    pointer-events: none;
+}
+
+body.modal-is-open {
+    overflow: hidden;
+}
+
+#productDetailModal [data-close-modal]:focus-visible,
+#productDetailModal a:focus-visible {
+    outline: 3px solid #0077e6;
+    outline-offset: 3px;
+}
+
+#catalogSearchInput:focus-visible,
+[data-price-range]:focus-visible,
+[data-category-filter]:focus-visible,
+[data-pricing-mode]:focus-visible,
+[data-processor-filter]:focus-visible,
+[data-filter-ram]:focus-visible,
+[data-reset-filters]:focus-visible {
+    outline: 2px solid rgb(0 119 230 / 50%);
+    outline-offset: 2px;
+}

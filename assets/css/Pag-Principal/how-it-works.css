@@ -1,0 +1,179 @@
+/* Jornada de contratação em três passos. */
+#como-funciona {
+    padding: clamp(68px, 8vw, 112px) 24px;
+    scroll-margin-top: 0;
+    background: #fff;
+}
+
+.journey-section__inner {
+    width: min(100%, 1280px);
+    margin-inline: auto;
+}
+.journey-section__header {
+    max-width: 720px;
+    margin: 0 auto 56px;
+    text-align: center;
+}
+.journey-section__header > span {
+    color: #0879e8;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.journey-section__header h2 {
+    margin: 10px 0;
+    color: #07182c;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1.08;
+}
+.journey-section__header p {
+    margin: 0;
+    color: #607086;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.journey-steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.journey-steps__progress {
+    position: absolute;
+    top: 35px;
+    right: 15%;
+    left: 15%;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #8dc63f, #0879e8 52%, #8dc63f);
+    box-shadow: 0 0 10px rgb(8 121 232 / 28%);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.journey-step {
+    position: relative;
+    min-height: 245px;
+    padding: 22px 24px 26px;
+    border: 1px solid #e3eaf1;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 16px 40px rgb(7 24 44 / 5%);
+}
+
+.journey-step__number {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 70px;
+    height: 70px;
+    place-items: center;
+    border: 7px solid #fff;
+    border-radius: 50%;
+    color: #fff;
+    background: #07182c;
+    box-shadow: 0 0 0 1px #dce6f0;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.journey-step:nth-child(2) .journey-step__number {
+    background: #0879e8;
+}
+.journey-step:nth-child(3) .journey-step__number {
+    color: #07182c;
+    background: #a6dc55;
+}
+.journey-step__content {
+    padding-top: 22px;
+}
+.journey-step__tag {
+    color: #718096;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.journey-step h3 {
+    margin: 7px 0;
+    color: #07182c;
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+.journey-step p {
+    max-width: 310px;
+    margin: 0;
+    color: #5b6b7f;
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+.journey-step__connector {
+    position: absolute;
+    top: 24px;
+    right: 22px;
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 1px solid #b9d9f7;
+    border-radius: 50%;
+    color: #0879e8;
+    background: #edf6ff;
+    font-size: 1rem;
+    font-weight: 800;
+}
+.journey-step__connector svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+@media (max-width: 767px) {
+    #como-funciona {
+        padding: 64px 20px;
+    }
+    .journey-section__header {
+        margin-bottom: 34px;
+        text-align: left;
+    }
+    .journey-steps {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding-left: 8px;
+    }
+    .journey-steps__progress {
+        top: 42px;
+        right: auto;
+        bottom: 42px;
+        left: 42px;
+        width: 3px;
+        height: auto;
+        transform: scaleY(0);
+        transform-origin: center top;
+    }
+    .journey-step {
+        display: grid;
+        min-height: auto;
+        grid-template-columns: 70px 1fr;
+        gap: 0 14px;
+        padding: 18px;
+    }
+    .journey-step__number {
+        grid-row: span 2;
+    }
+    .journey-step__content {
+        padding-top: 2px;
+    }
+}

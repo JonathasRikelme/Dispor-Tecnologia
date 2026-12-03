@@ -1,0 +1,10 @@
+/* Rodapé institucional. */
+#rodape {
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+}
+
+.social-links svg {
+    width: 18px;
+    height: 18px;
+}

@@ -1,0 +1,57 @@
+/* Estilos próprios da página de produtos Dispor. */
+:root {
+    color-scheme: light;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    --dispor-navy: #071626;
+    --dispor-blue: #0077e6;
+    --dispor-green: #8ac926;
+    --page-surface: #f7f9fc;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: #1e293b;
+    overflow-x: hidden;
+}
+
+/* Elementos geométricos da identidade visual presentes na referência. */
+.hero-shape-backdrop {
+    background: linear-gradient(135deg, #0077e6 0%, #0056a8 60%, #8ac926 100%);
+    clip-path: polygon(22% 0%, 100% 8%, 100% 92%, 18% 100%, 0% 50%);
+}
+
+.benefit-mask {
+    border-top-left-radius: 4rem;
+    border-bottom-left-radius: 4rem;
+    border-top-right-radius: 1.5rem;
+    border-bottom-right-radius: 8rem;
+}
+
+/* Barra de categorias rolável sem exibir uma barra visual no touch. */
+.scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+
+#catalogo,
+#contato,
+#faq {
+    scroll-margin-top: 5rem;
+}
+
+#productCatalogGrid article {
+    min-width: 0;
+}
+
+#productCatalogGrid img {
+    max-width: 100%;
+}

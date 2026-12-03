@@ -1,0 +1,41 @@
+/* Barra fixa e navegação principal. */
+.site-header {
+    position: sticky;
+    z-index: 50;
+    top: 0;
+}
+.site-header .header-inner {
+    position: relative;
+}
+.main-nav {
+    align-items: center;
+}
+.main-nav > :not([hidden]) ~ :not([hidden]) {
+    margin-left: 0;
+}
+.nav-toggle {
+    display: none;
+}
+.nav-toggle svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
+}
+@media (max-width: 1023px) and (min-width: 768px) {
+    .site-header .header-inner {
+        padding-inline: 24px;
+    }
+    .main-nav {
+        gap: 16px;
+        font-size: 13px;
+    }
+}
+.site-header {
+    height: var(--header-height);
+}
+.site-header .header-inner {
+    height: 100%;
+}

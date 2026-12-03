@@ -1,0 +1,137 @@
+/* Pequenos ajustes de leitura e navegação sem alterar a composição original. */
+/* Ajustes do header principal, reutilizado nesta página. */
+.main-nav {
+    gap: clamp(14px, 0.9vw, 22px);
+    font-size: clamp(15px, 0.82vw, 17px);
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+    .site-header .header-inner {
+        padding-inline: 24px;
+    }
+    .main-nav {
+        gap: 16px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 767px) {
+    :root {
+        --header-height: 64px;
+    }
+    .site-header .header-inner {
+        height: 100%;
+        padding-inline: 16px;
+        gap: 10px;
+    }
+    .nav-toggle {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        place-items: center;
+        order: 3;
+        padding: 0;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        color: #07182c;
+        background: #fff;
+        cursor: pointer;
+    }
+    .site-header .main-nav {
+        position: absolute;
+        z-index: 60;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 16px 14px;
+        border-top: 1px solid #f1f5f9;
+        background: #fff;
+        box-shadow: 0 12px 18px rgb(7 24 44 / 12%);
+    }
+    .site-header .header-inner.is-menu-open .main-nav {
+        display: flex;
+    }
+    .site-header .main-nav a {
+        padding: 13px 4px;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 14px;
+    }
+    .site-header .main-nav a:last-child {
+        border-bottom: 0;
+    }
+    .site-header .header-inner > div {
+        margin-left: auto;
+    }
+    .site-header .header-inner > div > a {
+        padding: 9px 12px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+    #rodape > .max-w-7xl {
+        padding-inline: 16px;
+    }
+
+    html {
+        scroll-padding-top: 4.5rem;
+    }
+    #catalogo,
+    #contato,
+    #faq {
+        scroll-margin-top: 4.5rem;
+    }
+    #categoryTabs {
+        overscroll-behavior-inline: contain;
+    }
+    #productCatalogGrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    #productCatalogGrid article {
+        min-width: 0;
+    }
+    #productCatalogGrid h3 {
+        white-space: normal;
+    }
+    #productDetailModal > div {
+        max-height: calc(100svh - 2rem);
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 380px) {
+    .site-header .header-inner {
+        gap: 6px;
+    }
+    .site-header .header-inner > a img {
+        width: 32px;
+        height: 32px;
+    }
+    .site-header .header-inner > a span {
+        font-size: 24px;
+    }
+    .site-header .header-inner > div > a {
+        padding-inline: 8px;
+        font-size: 11px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    #productCatalogGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+    }
+}
