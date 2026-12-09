@@ -3,6 +3,7 @@
     const hero = document.querySelector("#hero");
     const heroVideo = document.querySelector(".hero__video");
 
+    // Adia a transferência do vídeo até a página estar pronta e respeita redução de movimento.
     const loadHeroVideo = () => {
         if (!hero || !heroVideo || !heroVideo.dataset.src) return;
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

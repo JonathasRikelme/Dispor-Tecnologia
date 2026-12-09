@@ -1,862 +1,430 @@
 <!doctype html>
 <html lang="pt-BR">
-    <head>
-        <meta charset="utf-8" />
-        <meta
-            content="width=device-width, initial-scale=1.0"
-            name="viewport"
-        />
-        <title>Dispor - Tecnologia disponível para o seu negócio</title>
-        <!-- Google Fonts: Plus Jakarta Sans -->
-        <link
-            href="https://fonts.googleapis.com"
-            rel="preconnect"
-        />
-        <link
-            crossorigin=""
-            href="https://fonts.gstatic.com"
-            rel="preconnect"
-        />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
-            rel="stylesheet"
-        />
-        <!-- Tailwind CSS CDN -->
-        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-        <!-- Tailwind Configuration -->
-        <script>
-            tailwind.config = {
-                theme: {
-                    extend: {
-                        colors: {
-                            brandNavy: "#07182c",
-                            brandDark: "#04101e",
-                            brandBlue: "#006ce6",
-                            brandLime: "#8dc63f",
-                            brandLimeHover: "#7eb535",
-                            brandGray: "#f8fafc",
-                            brandBorder: "#e2e8f0",
-                            brandTextGray: "#64748b",
-                        },
-                        fontFamily: {
-                            sans: ['"Plus Jakarta Sans"', "sans-serif"],
-                        },
-                    },
-                },
-            };
-        </script>
-        <link
-            rel="stylesheet"
-            href="assets/css/Pag-Principal/base.css"
-        />
-        <link
-            rel="stylesheet"
-            href="assets/css/Pag-Principal/header.css"
-        />
-        <link
-            rel="stylesheet"
-            href="assets/css/Pag-Principal/hero.css"
-        />
-        <link
-            rel="stylesheet"
-            href="assets/css/Pag-Principal/contract-highlights.css"
-        />
-        <link
-            rel="stylesheet"
-            href="assets/css/Pag-Principal/featured-product.css"
-        />
-        <link
-            rel="stylesheet"
-            href="assets/css/Pag-Principal/how-it-works.css"
-        />
-        <link
-            rel="stylesheet"
-            href="assets/css/Pag-Principal/equipment.css"
-        />
-        <link
-            rel="stylesheet"
-            href="assets/css/Pag-Principal/benefits.css"
-        />
-        <link
-            rel="stylesheet"
-            href="assets/css/Pag-Principal/contact.css"
-        />
-        <link
-            rel="stylesheet"
-            href="assets/css/Pag-Principal/footer.css"
-        />
-        <link
-            rel="stylesheet"
-            href="assets/css/Pag-Principal/responsive.css"
-        />
-        <link
-            rel="stylesheet"
-            href="assets/css/Pag-Principal/responsive-desktop.css"
-        />
-        <link
-            rel="stylesheet"
-            href="assets/css/Pag-Principal/animations.css"
-        />
-        <script
-            src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"
-            defer
-        ></script>
-        <script
-            src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"
-            defer
-        ></script>
-        <script
-            src="assets/js/Pag-Principal/animations.js"
-            defer
-        ></script>
-    </head>
-    <body
-        class="font-sans text-slate-800 antialiased selection:bg-brandLime selection:text-brandDark bg-[#051324]"
-    >
-        <!-- BEGIN: Navigation -->
-        <header class="site-header w-full bg-white border-b border-slate-100 sticky top-0 z-50">
-            <div
-                class="header-inner max-w-7xl mx-auto px-10 lg:px-16 h-20 flex items-center justify-between"
-            >
-                <!-- Brand Logo -->
-                <a
-                    class="flex items-center gap-2.5"
-                    href="#"
-                >
-                    <img
-                        src="assets/images/logo-mark.png"
-                        alt="Dispor"
-                        class="w-9 h-9 object-contain"
-                    />
-                    <span class="text-3xl font-extrabold text-[#07182c] tracking-tight lowercase"
-                        >dispor</span
-                    >
-                </a>
-                <!-- Menu compacto para telas menores -->
-                <button
-                    class="nav-toggle md:hidden"
-                    type="button"
-                    aria-controls="primary-navigation"
-                    aria-expanded="false"
-                    aria-label="Abrir menu"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
-                        <path d="M4 7h16M4 12h16M4 17h16"></path>
-                    </svg>
-                </button>
-                <!-- Navigation Links -->
-                <nav
-                    id="primary-navigation"
-                    class="main-nav hidden md:flex items-center space-x-10 text-[15px] font-medium text-slate-700"
-                    aria-label="Navegação principal"
-                >
-                    <a
-                        class="hover:text-brandBlue transition-colors"
-                        href="#como-funciona"
-                        >Como funciona</a
-                    >
-                    <a
-                        class="hover:text-brandBlue transition-colors"
-                        href="Produtos-Locacao.html"
-                        >Equipamentos</a
-                    >
-                    <a
-                        class="hover:text-brandBlue transition-colors"
-                        href="#beneficios"
-                        >Benefícios</a
-                    >
-                    <a
-                        class="hover:text-brandBlue transition-colors"
-                        href="#contato"
-                        >Contato</a
-                    >
-                </nav>
-                <!-- CTA Button -->
-                <div>
-                    <a
-                        class="inline-flex items-center justify-center bg-[#8dc63f] hover:bg-[#7eb336] text-[#07182c] font-bold text-[14.5px] px-6 py-2.5 rounded-lg transition-all duration-200 shadow-sm"
-                        href="#contato"
-                    >
-                        Fale com a Dispor
-                    </a>
-                </div>
-            </div>
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Dispor - Tecnologia disponível para o seu negócio</title>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brandNavy: "#07182c",
+              brandDark: "#04101e",
+              brandBlue: "#006ce6",
+              brandLime: "#8dc63f",
+              brandLimeHover: "#7eb535",
+              brandGray: "#f8fafc",
+              brandBorder: "#e2e8f0",
+              brandTextGray: "#64748b",
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="assets/css/Pag-Principal/base.css">
+    <link rel="stylesheet" href="assets/css/Pag-Principal/header.css">
+    <link rel="stylesheet" href="assets/css/Pag-Principal/hero.css">
+    <link rel="stylesheet" href="assets/css/Pag-Principal/contract-highlights.css">
+    <link rel="stylesheet" href="assets/css/Pag-Principal/featured-product.css">
+    <link rel="stylesheet" href="assets/css/Pag-Principal/how-it-works.css">
+    <link rel="stylesheet" href="assets/css/Pag-Principal/equipment.css">
+    <link rel="stylesheet" href="assets/css/Pag-Principal/benefits.css">
+    <link rel="stylesheet" href="assets/css/Pag-Principal/contact.css">
+    <link rel="stylesheet" href="assets/css/Pag-Principal/footer.css">
+    <link rel="stylesheet" href="assets/css/Pag-Principal/responsive.css">
+    <link rel="stylesheet" href="assets/css/Pag-Principal/responsive-desktop.css">
+    <link rel="stylesheet" href="assets/css/Pag-Principal/animations.css">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+    <script src="assets/js/Pag-Principal/animations.js" defer></script>
+  </head>
+  <body class="font-sans text-slate-800 antialiased selection:bg-brandLime selection:text-brandDark bg-[#051324]">
+    <!-- BEGIN: Navigation -->
+    <!-- Cabeçalho fixo com marca, navegação principal e acesso móvel. -->
+    <header class="site-header w-full bg-white border-b border-slate-100 sticky top-0 z-50">
+      <div class="header-inner max-w-7xl mx-auto px-10 lg:px-16 h-20 flex items-center justify-between">
+        <!-- Brand Logo -->
+        <a class="flex items-center gap-2.5" href="#">
+          <img src="assets/images/logo-mark.png" alt="Dispor" class="w-9 h-9 object-contain">
+          <span class="text-3xl font-extrabold text-[#07182c] tracking-tight lowercase">dispor</span>
+        </a>
+        <!-- Menu compacto para telas menores -->
+        <button class="nav-toggle md:hidden" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+        <!-- Navigation Links -->
+        <nav id="primary-navigation" class="main-nav hidden md:flex items-center space-x-10 text-[15px] font-medium text-slate-700" aria-label="Navegação principal">
+          <a class="hover:text-brandBlue transition-colors" href="#como-funciona">Como funciona</a>
+          <a class="hover:text-brandBlue transition-colors" href="Produtos-Locacao.html">Equipamentos</a>
+          <a class="hover:text-brandBlue transition-colors" href="#beneficios">Benefícios</a>
+          <a class="hover:text-brandBlue transition-colors" href="#contato">Contato</a>
+        </nav>
+        <!-- CTA Button -->
+        <div>
+          <a class="inline-flex items-center justify-center bg-[#8dc63f] hover:bg-[#7eb336] text-[#07182c] font-bold text-[14.5px] px-6 py-2.5 rounded-lg transition-all duration-200 shadow-sm" href="#contato"> Fale com a Dispor </a>
+        </div>
+      </div>
+    </header>
+    <!-- END: Navigation -->
+    <!-- BEGIN: HeroSection -->
+    <!-- Apresentação inicial, com mídia de fundo e chamada principal. -->
+    <section id="hero" class="hero-fullscreen">
+      <div class="hero__media" aria-hidden="true">
+        <img class="hero__poster" src="assets/images/hero-poster.webp" alt="" fetchpriority="high" decoding="async">
+        <video class="hero__video" muted autoplay playsinline loop preload="none" poster="assets/images/hero-poster.webp" data-src="assets/videos/hero-background.mp4" aria-hidden="true" tabindex="-1"></video>
+        <div class="hero__overlay"></div>
+      </div>
+      <div class="hero__content max-w-7xl w-full mx-auto px-10 lg:px-16">
+        <div class="hero-copy">
+          <h1 data-typewriter-title>
+            <span class="hero-title__line"><span class="hero-title__blue">Tecnologia</span> <span class="hero-title__green">disponível</span></span
+            ><br>
+            para o seu negócio
+          </h1>
+          <p>Assinaturas flexíveis de notebooks e equipamentos de tecnologia para empresas que querem crescer com mais produtividade e eficiência.</p>
+          <div class="hero-actions">
+            <a class="hero-cta" href="#contato"><span>Fale com a Dispor</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a>
+            <a class="hero-secondary-cta" href="#equipamentos">Ver equipamentos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: HeroSection -->
+    <!-- BEGIN: ContractHighlights -->
+    <section class="contract-highlights" aria-labelledby="contract-highlights-title">
+      <div class="contract-highlights__container">
+        <div class="contract-highlights__intro">
+          <span>Compromissos Dispor</span>
+          <h2 id="contract-highlights-title">Sua operação pode contar com a gente.</h2>
+        </div>
+        <article class="contract-highlights__item">
+          <span class="contract-highlights__icon contract-highlights__icon--freight" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"></path>
+              <circle cx="7.5" cy="18" r="1.8"></circle>
+              <circle cx="17.5" cy="18" r="1.8"></circle>
+              <path d="M17 10v3h4"></path>
+            </svg>
+          </span>
+          <div>
+            <span class="contract-highlights__caption">Entrega em Recife</span>
+            <p>Frete por conta da locadora</p>
+          </div>
+        </article>
+        <article class="contract-highlights__item">
+          <span class="contract-highlights__icon contract-highlights__icon--sla" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3.5 2"></path>
+            </svg>
+          </span>
+          <div>
+            <span class="contract-highlights__caption">Suporte técnico</span>
+            <p>Solução em até <strong>8h</strong></p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- END: ContractHighlights -->
+    <!-- BEGIN: FeaturedProduct -->
+    <!-- Produto em destaque e acesso direto ao catálogo. -->
+    <section class="featured-product" aria-labelledby="featured-product-title">
+      <div class="featured-product__container">
+        <div class="featured-product__image-wrap">
+          <span class="featured-product__eyebrow">Produto em destaque</span>
+          <img src="assets/images/dell.webp" alt="Notebook Dell Inspiron aberto e fechado">
+        </div>
+        <div class="featured-product__content">
+          <p class="featured-product__label">Desempenho para o dia a dia da sua equipe</p>
+          <h2 id="featured-product-title">Notebook Dell Inspiron</h2>
+          <p class="featured-product__description">Uma configuração confiável para empresas que precisam equipar suas equipes com produtividade e mobilidade.</p>
+          <ul class="featured-product__specs" aria-label="Especificações do notebook">
+            <li>Intel Core i5-1334U</li>
+            <li>8 GB RAM DDR5</li>
+            <li>SSD NVMe de 512 GB</li>
+            <li>Tela Full HD de 15,6”</li>
+            <li>Windows 11 Home</li>
+          </ul>
+          <a class="featured-product__link" href="Produtos-Locacao.html"
+            >Conheça os equipamentos
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a>
+        </div>
+      </div>
+    </section>
+    <!-- END: FeaturedProduct -->
+    <!-- BEGIN: HowItWorksSection -->
+    <!-- Explica em etapas como funciona a contratação dos equipamentos. -->
+    <section class="journey-section" id="como-funciona" aria-labelledby="journey-title">
+      <div class="journey-section__inner">
+        <header class="journey-section__header">
+          <span>Simples do começo ao suporte</span>
+          <h2 id="journey-title">Sua equipe pronta em três passos.</h2>
+          <p>A Dispor acompanha sua empresa da escolha dos equipamentos ao uso no dia a dia.</p>
         </header>
-        <!-- END: Navigation -->
-        <!-- BEGIN: HeroSection -->
-        <section
-            id="hero"
-            class="hero-fullscreen"
-        >
-            <div
-                class="hero__media"
-                aria-hidden="true"
-            >
-                <img
-                    class="hero__poster"
-                    src="assets/images/hero-poster.webp"
-                    alt=""
-                    fetchpriority="high"
-                    decoding="async"
-                />
-                <video
-                    class="hero__video"
-                    muted
-                    autoplay
-                    playsinline
-                    loop
-                    preload="none"
-                    poster="assets/images/hero-poster.webp"
-                    data-src="assets/videos/hero-background.mp4"
-                    aria-hidden="true"
-                    tabindex="-1"
-                ></video>
-                <div class="hero__overlay"></div>
+        <ol class="journey-steps">
+          <li class="journey-steps__progress" aria-hidden="true"></li>
+          <li class="journey-step">
+            <span class="journey-step__number" aria-hidden="true">01</span>
+            <div class="journey-step__content">
+              <span class="journey-step__tag">Seleção</span>
+              <h3>Escolha</h3>
+              <p>Defina os equipamentos que atendem às necessidades do seu time.</p>
             </div>
-            <div class="hero__content max-w-7xl w-full mx-auto px-10 lg:px-16">
-                <div class="hero-copy">
-                    <h1 data-typewriter-title>
-                        <span class="hero-title__line"
-                            ><span class="hero-title__blue">Tecnologia</span>
-                            <span class="hero-title__green">disponível</span></span
-                        ><br />
-                        para o seu negócio
-                    </h1>
-                    <p>
-                        Assinaturas flexíveis de notebooks e equipamentos de tecnologia para
-                        empresas que querem crescer com mais produtividade e eficiência.
-                    </p>
-                    <div class="hero-actions">
-                        <a
-                            class="hero-cta"
-                            href="#contato"
-                            ><span>Fale com a Dispor</span
-                            ><svg
-                                aria-hidden="true"
-                                viewBox="0 0 24 24"
-                            >
-                                <path d="M5 12h14m-6-6 6 6-6 6"></path></svg
-                        ></a>
-                        <a
-                            class="hero-secondary-cta"
-                            href="#equipamentos"
-                            >Ver equipamentos</a
-                        >
-                    </div>
-                </div>
+            <span class="journey-step__connector" aria-hidden="true"> <svg viewBox="0 0 24 24">
+                <path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span>
+          </li>
+          <li class="journey-step">
+            <span class="journey-step__number" aria-hidden="true">02</span>
+            <div class="journey-step__content">
+              <span class="journey-step__tag">Contratação</span>
+              <h3>Assine</h3>
+              <p>Escolha um plano flexível alinhado ao momento da sua empresa.</p>
             </div>
-        </section>
-        <!-- END: HeroSection -->
-        <!-- BEGIN: ContractHighlights -->
-        <section
-            class="contract-highlights"
-            aria-labelledby="contract-highlights-title"
-        >
-            <div class="contract-highlights__container">
-                <div class="contract-highlights__intro">
-                    <span>Compromissos Dispor</span>
-                    <h2 id="contract-highlights-title">Sua operação pode contar com a gente.</h2>
-                </div>
-                <article class="contract-highlights__item">
-                    <span
-                        class="contract-highlights__icon contract-highlights__icon--freight"
-                        aria-hidden="true"
-                    >
-                        <svg viewBox="0 0 24 24">
-                            <path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"></path>
-                            <circle
-                                cx="7.5"
-                                cy="18"
-                                r="1.8"
-                            ></circle>
-                            <circle
-                                cx="17.5"
-                                cy="18"
-                                r="1.8"
-                            ></circle>
-                            <path d="M17 10v3h4"></path>
-                        </svg>
-                    </span>
-                    <div>
-                        <span class="contract-highlights__caption">Entrega em Recife</span>
-                        <p>Frete por conta da locadora</p>
-                    </div>
-                </article>
-                <article class="contract-highlights__item">
-                    <span
-                        class="contract-highlights__icon contract-highlights__icon--sla"
-                        aria-hidden="true"
-                    >
-                        <svg viewBox="0 0 24 24">
-                            <circle
-                                cx="12"
-                                cy="12"
-                                r="9"
-                            ></circle>
-                            <path d="M12 7v5l3.5 2"></path>
-                        </svg>
-                    </span>
-                    <div>
-                        <span class="contract-highlights__caption">Suporte técnico</span>
-                        <p>Solução em até <strong>8h</strong></p>
-                    </div>
-                </article>
+            <span class="journey-step__connector" aria-hidden="true"> 
+                <svg viewBox="0 0 24 24">
+                <path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span>
+          </li>
+          <li class="journey-step">
+            <span class="journey-step__number" aria-hidden="true">03</span>
+            <div class="journey-step__content">
+              <span class="journey-step__tag">Suporte contínuo</span>
+              <h3>Use e evolua</h3>
+              <p>Conte com suporte e trocas para manter sua equipe produtiva.</p>
             </div>
-        </section>
-        <!-- END: ContractHighlights -->
-        <!-- BEGIN: FeaturedProduct -->
-        <section
-            class="featured-product"
-            aria-labelledby="featured-product-title"
-        >
-            <div class="featured-product__container">
-                <div class="featured-product__image-wrap">
-                    <span class="featured-product__eyebrow">Produto em destaque</span>
-                    <img
-                        src="assets/images/dell.webp"
-                        alt="Notebook Dell Inspiron aberto e fechado"
-                    />
-                </div>
-                <div class="featured-product__content">
-                    <p class="featured-product__label">Desempenho para o dia a dia da sua equipe</p>
-                    <h2 id="featured-product-title">Notebook Dell Inspiron</h2>
-                    <p class="featured-product__description">
-                        Uma configuração confiável para empresas que precisam equipar suas equipes
-                        com produtividade e mobilidade.
-                    </p>
-                    <ul
-                        class="featured-product__specs"
-                        aria-label="Especificações do notebook"
-                    >
-                        <li>Intel Core i5-1334U</li>
-                        <li>8 GB RAM DDR5</li>
-                        <li>SSD NVMe de 512 GB</li>
-                        <li>Tela Full HD de 15,6”</li>
-                        <li>Windows 11 Home</li>
-                    </ul>
-                    <a
-                        class="featured-product__link"
-                        href="Produtos-Locacao.html"
-                        >Conheça os equipamentos
-                        <svg
-                            aria-hidden="true"
-                            viewBox="0 0 24 24"
-                        >
-                            <path d="M5 12h14m-6-6 6 6-6 6"></path></svg
-                    ></a>
-                </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <!-- END: HowItWorksSection -->
+    <!-- BEGIN: AvailableEquipmentSection -->
+    <!-- Atalhos visuais para as categorias disponíveis no catálogo. -->
+    <section class="py-20 bg-[#f1f5f9]" id="equipamentos">
+      <div class="max-w-7xl mx-auto px-10 lg:px-16">
+        <!-- Section Title -->
+        <div class="text-center mb-10">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#07182c] tracking-tight">Equipamentos disponíveis</h2>
+          <p class="mt-3 text-slate-600">Encontre a tecnologia certa para cada área do seu negócio.</p>
+        </div>
+        <!-- Grade responsiva com acesso às quatro categorias de equipamentos. -->
+        <div class="equipment-grid">
+          <a href="Produtos-Locacao.html" aria-label="Ver produtos: Notebooks" class="equipment-card group">
+            <div class="equipment-card__image">
+              <img src="assets/images/produto-notebook-pro.jpg" alt="Notebook corporativo" class="object-contain">
             </div>
-        </section>
-        <!-- END: FeaturedProduct -->
-        <!-- BEGIN: HowItWorksSection -->
-        <section
-            class="journey-section"
-            id="como-funciona"
-            aria-labelledby="journey-title"
-        >
-            <div class="journey-section__inner">
-                <header class="journey-section__header">
-                    <span>Simples do começo ao suporte</span>
-                    <h2 id="journey-title">Sua equipe pronta em três passos.</h2>
-                    <p>
-                        A Dispor acompanha sua empresa da escolha dos equipamentos ao uso no dia a
-                        dia.
-                    </p>
-                </header>
-                <ol class="journey-steps">
-                    <li
-                        class="journey-steps__progress"
-                        aria-hidden="true"
-                    ></li>
-                    <li class="journey-step">
-                        <span
-                            class="journey-step__number"
-                            aria-hidden="true"
-                            >01</span
-                        >
-                        <div class="journey-step__content">
-                            <span class="journey-step__tag">Seleção</span>
-                            <h3>Escolha</h3>
-                            <p>Defina os equipamentos que atendem às necessidades do seu time.</p>
-                        </div>
-                        <span
-                            class="journey-step__connector"
-                            aria-hidden="true"
-                            ><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg
-                        ></span>
-                    </li>
-                    <li class="journey-step">
-                        <span
-                            class="journey-step__number"
-                            aria-hidden="true"
-                            >02</span
-                        >
-                        <div class="journey-step__content">
-                            <span class="journey-step__tag">Contratação</span>
-                            <h3>Assine</h3>
-                            <p>Escolha um plano flexível alinhado ao momento da sua empresa.</p>
-                        </div>
-                        <span
-                            class="journey-step__connector"
-                            aria-hidden="true"
-                            ><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg
-                        ></span>
-                    </li>
-                    <li class="journey-step">
-                        <span
-                            class="journey-step__number"
-                            aria-hidden="true"
-                            >03</span
-                        >
-                        <div class="journey-step__content">
-                            <span class="journey-step__tag">Suporte contínuo</span>
-                            <h3>Use e evolua</h3>
-                            <p>Conte com suporte e trocas para manter sua equipe produtiva.</p>
-                        </div>
-                    </li>
-                </ol>
-            </div>
-        </section>
-        <!-- END: HowItWorksSection -->
-        <!-- BEGIN: AvailableEquipmentSection -->
-        <section
-            class="py-20 bg-[#f1f5f9]"
-            id="equipamentos"
-        >
-            <div class="max-w-7xl mx-auto px-10 lg:px-16">
-                <!-- Section Title -->
-                <div class="text-center mb-10">
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#07182c] tracking-tight">
-                        Equipamentos disponíveis
-                    </h2>
-                    <p class="mt-3 text-slate-600">
-                        Encontre a tecnologia certa para cada área do seu negócio.
-                    </p>
-                </div>
-                <!-- Grade editorial assimétrica: uma categoria principal e três complementares. -->
-                <div class="equipment-grid">
-                    <a
-                        href="Produtos-Locacao.html"
-                        aria-label="Ver produtos: Notebooks"
-                        class="equipment-card equipment-card--featured group"
-                    >
-                        <span class="equipment-card__eyebrow">Essenciais para sua equipe</span>
-                        <div class="equipment-card__image">
-                            <img
-                                src="assets/images/produto-notebook-pro.jpg"
-                                alt="Notebook corporativo"
-                                class="object-contain"
-                            />
-                        </div>
-                        <div class="equipment-card__footer"><h3>Notebooks</h3></div>
-                    </a>
-                    <a
-                        href="Produtos-Locacao.html"
-                        aria-label="Ver produtos: Monitores"
-                        class="equipment-card group"
-                    >
-                        <div class="equipment-card__image">
-                            <img
-                                src="assets/images/produto-monitor.png"
-                                alt="Monitor profissional"
-                                class="object-contain"
-                            />
-                        </div>
-                        <div class="equipment-card__footer"><h3>Monitores</h3></div>
-                    </a>
-                    <a
-                        href="Produtos-Locacao.html"
-                        aria-label="Ver produtos: Acessórios"
-                        class="equipment-card group"
-                    >
-                        <div class="equipment-card__image">
-                            <img
-                                src="assets/images/produto-headset.png"
-                                alt="Headset para uso corporativo"
-                                class="object-contain"
-                            />
-                        </div>
-                        <div class="equipment-card__footer"><h3>Acessórios</h3></div>
-                    </a>
-                    <a
-                        href="Produtos-Locacao.html"
-                        aria-label="Ver produtos: Celulares"
-                        class="equipment-card group"
-                    >
-                        <div class="equipment-card__image">
-                            <img
-                                src="assets/images/Celualr-gerenrico.webp"
-                                alt="Celular corporativo"
-                                class="object-contain"
-                            />
-                        </div>
-                        <div class="equipment-card__footer"><h3>Celulares</h3></div>
-                    </a>
-                    <a
-                        href="Produtos-Locacao.html"
-                        aria-label="Ver produtos: Docks e periféricos"
-                        class="equipment-card group"
-                    >
-                        <div class="equipment-card__image">
-                            <img
-                                src="assets/images/produto-dock.png"
-                                alt="Dock station para conectar periféricos"
-                                class="object-contain"
-                            />
-                        </div>
-                        <div class="equipment-card__footer"><h3>Docks e periféricos</h3></div>
-                    </a>
-                </div>
-                <div class="equipment-catalog-cta">
-                    <a href="Produtos-Locacao.html"
-                        >Ver catálogo completo
-                        <svg
-                            aria-hidden="true"
-                            viewBox="0 0 24 24"
-                        >
-                            <path d="M5 12h14m-6-6 6 6-6 6"></path></svg
-                    ></a>
-                </div>
-            </div>
-        </section>
-        <!-- END: AvailableEquipmentSection -->
-        <!-- BEGIN: BusinessBenefitsSection -->
-        <section
-            class="py-24 bg-white"
-            id="beneficios"
-        >
-            <div class="max-w-7xl mx-auto px-10 lg:px-16">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center max-w-6xl mx-auto">
-                    <!-- Left: Benefits Bullet Points -->
-                    <div class="lg:col-span-6">
-                        <h2
-                            class="text-3xl sm:text-4xl font-extrabold text-[#07182c] tracking-tight leading-tight mb-8"
-                        >
-                            Benefícios para o<br />seu negócio
-                        </h2>
-                        <div class="space-y-4">
-                            <!-- Benefit 1 (Blue) -->
-                            <div class="flex items-center gap-3.5">
-                                <div
-                                    class="w-6 h-6 rounded-full bg-[#006ce6] flex items-center justify-center shrink-0"
-                                >
-                                    <svg
-                                        aria-hidden="true"
-                                        class="w-3.5 h-3.5 text-white"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="3.5"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path
-                                            d="M5 13l4 4L19 7"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        ></path>
-                                    </svg>
-                                </div>
-                                <span class="text-slate-700 font-semibold text-[15px]"
-                                    >Mais produtividade para o seu time</span
-                                >
-                            </div>
-                            <!-- Benefit 2 (Lime) -->
-                            <div class="flex items-center gap-3.5">
-                                <div
-                                    class="w-6 h-6 rounded-full bg-[#8dc63f] flex items-center justify-center shrink-0"
-                                >
-                                    <svg
-                                        aria-hidden="true"
-                                        class="w-3.5 h-3.5 text-white"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="3.5"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path
-                                            d="M5 13l4 4L19 7"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        ></path>
-                                    </svg>
-                                </div>
-                                <span class="text-slate-700 font-semibold text-[15px]"
-                                    >Tecnologia sempre atualizada</span
-                                >
-                            </div>
-                            <!-- Benefit 3 (Lime) -->
-                            <div class="flex items-center gap-3.5">
-                                <div
-                                    class="w-6 h-6 rounded-full bg-[#8dc63f] flex items-center justify-center shrink-0"
-                                >
-                                    <svg
-                                        aria-hidden="true"
-                                        class="w-3.5 h-3.5 text-white"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="3.5"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path
-                                            d="M5 13l4 4L19 7"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        ></path>
-                                    </svg>
-                                </div>
-                                <span class="text-slate-700 font-semibold text-[15px]"
-                                    >Sem preocupação com manutenção</span
-                                >
-                            </div>
-                            <!-- Benefit 4 (Blue) -->
-                            <div class="flex items-center gap-3.5">
-                                <div
-                                    class="w-6 h-6 rounded-full bg-[#006ce6] flex items-center justify-center shrink-0"
-                                >
-                                    <svg
-                                        aria-hidden="true"
-                                        class="w-3.5 h-3.5 text-white"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="3.5"
-                                        viewBox="0 0 24 24"
-                                    >
-                                        <path
-                                            d="M5 13l4 4L19 7"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        ></path>
-                                    </svg>
-                                </div>
-                                <span class="text-slate-700 font-semibold text-[15px]"
-                                    >Flexibilidade para crescer com segurança</span
-                                >
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Right: Stylized Custom Asymmetric Image Frame -->
-                    <div class="lg:col-span-6 relative">
-                        <div class="relative flex items-center justify-center">
-                            <img
-                                src="assets/images/benefits-professional.png"
-                                alt="Profissional utilizando notebook"
-                                class="w-full h-auto max-h-[440px] object-contain"
-                            />
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- END: BusinessBenefitsSection -->
-        <!-- BEGIN: CallToActionBanner -->
-        <section
-            class="bg-[#07182c] py-14"
-            id="contato"
-        >
-            <div class="max-w-7xl mx-auto px-10 lg:px-16">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-                    <!-- Left: Hex Logo + Heading & Subtext -->
-                    <div class="flex items-center gap-6 text-left">
-                        <!-- Large Dispor Hex Emblem -->
-                        <div class="w-16 h-16 shrink-0">
-                            <img
-                                src="assets/images/logo-mark-white.png"
-                                alt="Dispor"
-                                class="w-full h-full object-contain"
-                            />
-                        </div>
-                        <div>
-                            <h3
-                                class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-1"
-                            >
-                                Pronto para levar mais tecnologia para o seu negócio?
-                            </h3>
-                            <p class="text-slate-400 text-sm">
-                                Fale com um especialista e encontre o plano ideal para sua empresa.
-                            </p>
-                        </div>
-                    </div>
-                    <!-- Right: Lime Green CTA Button with rounded-lg -->
-                    <div class="shrink-0">
-                        <a
-                            class="inline-flex items-center justify-center bg-[#8dc63f] hover:bg-[#7eb336] text-[#07182c] font-bold text-sm px-8 py-3 rounded-lg transition-all shadow-md"
-                            href="#"
-                        >
-                            Fale com a Dispor
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- END: CallToActionBanner -->
-        <!-- BEGIN: MainFooter -->
-        <footer
-            class="bg-[#051324] border-t border-slate-800 text-white pt-16 pb-12"
-            data-purpose="main-footer"
-            id="rodape"
-        >
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <!-- Footer Columns -->
-                <div
-                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-slate-800"
-                >
-                    <!-- Company Identity & Tagline -->
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="flex items-center gap-2">
-                            <img
-                                src="assets/images/logo-mark-white.png"
-                                alt="Dispor Logo"
-                                class="w-8 h-8 object-contain"
-                            />
-                            <span class="text-2xl font-extrabold tracking-tight text-white"
-                                >dispor</span
-                            >
-                        </div>
-                        <p class="text-slate-400 text-sm max-w-sm leading-relaxed">
-                            Assinaturas de equipamentos de tecnologia para empresas que querem ir
-                            mais longe.
-                        </p>
-                        <div class="text-xs text-slate-400 pt-2">
-                            <p>Atendimento corporativo no Grande Recife e região metropolitana.</p>
-                        </div>
-                    </div>
-                    <!-- Navigation Links -->
-                    <div class="lg:col-span-2 space-y-3">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">
-                            NAVEGAÇÃO
-                        </h4>
-                        <ul class="space-y-2 text-sm text-slate-400">
-                            <li>
-                                <a
-                                    class="hover:text-brand-green transition-colors"
-                                    href="#como-funciona"
-                                    >Como funciona</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    class="hover:text-brand-green transition-colors"
-                                    href="#equipamentos"
-                                    >Equipamentos</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    class="hover:text-brand-green transition-colors"
-                                    href="#beneficios"
-                                    >Benefícios</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    class="hover:text-brand-green transition-colors"
-                                    href="#contato"
-                                    >Contato</a
-                                >
-                            </li>
-                        </ul>
-                    </div>
-                    <!-- Corporate Links -->
-                    <div class="lg:col-span-2 space-y-3">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">
-                            EMPRESA
-                        </h4>
-                        <ul class="space-y-2 text-sm text-slate-400">
-                            <li>
-                                <a
-                                    class="hover:text-brand-green transition-colors"
-                                    href="#"
-                                    >Sobre a Dispor</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    class="hover:text-brand-green transition-colors"
-                                    href="#"
-                                    >Sustentabilidade</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    class="hover:text-brand-green transition-colors"
-                                    href="#"
-                                    >Suporte</a
-                                >
-                            </li>
-                        </ul>
-                    </div>
-                    <!-- Social Icons Column -->
-                    <div class="lg:col-span-3 space-y-3">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">
-                            SIGA A DISPOR
-                        </h4>
-                        <div class="flex items-center gap-3 pt-1">
-                            <!-- LinkedIn --><a
-                                aria-label="LinkedIn Dispor"
-                                class="w-10 h-10 rounded-full border border-slate-700 bg-slate-800/60 flex items-center justify-center text-slate-300 hover:bg-[#8ac63f] hover:text-slate-900 hover:border-[#8ac63f] transition-all"
-                                href="#"
-                                ><svg
-                                    class="w-4 h-4 fill-current"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
-                                    ></path></svg></a
-                            ><!-- Instagram --><a
-                                aria-label="Instagram Dispor"
-                                class="w-10 h-10 rounded-full border border-slate-700 bg-slate-800/60 flex items-center justify-center text-slate-300 hover:bg-[#8ac63f] hover:text-slate-900 hover:border-[#8ac63f] transition-all"
-                                href="#"
-                                ><svg
-                                    class="w-4 h-4 fill-current"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
-                                    ></path></svg></a
-                            ><!-- WhatsApp Social --><a
-                                aria-label="WhatsApp Dispor"
-                                class="w-10 h-10 rounded-full border border-slate-700 bg-slate-800/60 flex items-center justify-center text-slate-300 hover:bg-[#8ac63f] hover:text-slate-900 hover:border-[#8ac63f] transition-all"
-                                href="https://wa.me/5581999999999"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                                ><svg
-                                    class="w-4 h-4 fill-current"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.35.03-.5.3-.2.34-.78 1.05-.78 2.34 0 1.29.93 2.54 1.06 2.72.13.18 1.83 2.8 4.44 3.93.62.27 1.11.43 1.48.55.62.2 1.19.17 1.64.1.5-.07 1.54-.63 1.76-1.24.22-.61.22-1.13.15-1.24-.07-.11-.25-.18-.52-.31-.27-.14-1.61-.79-1.86-.88-.25-.09-.43-.14-.62.14-.18.27-.72.88-.88 1.06-.16.18-.33.2-.6.07-.27-.14-1.15-.42-2.18-1.34-.81-.72-1.35-1.61-1.51-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.31.41-.47.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.62-1.5-.85-2.06-.23-.54-.46-.47-.63-.48z"
-                                    ></path></svg
-                            ></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Copyright notice -->
-                <div
-                    class="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-300 gap-4"
-                >
-                    <p>© 2025 Dispor Soluções Tecnológicas. Todos os direitos reservados.</p>
-                    <div class="flex items-center gap-6">
-                        <a
-                            class="hover:text-slate-300"
-                            href="#"
-                            >Termos de Uso</a
-                        >
-                        <a
-                            class="hover:text-slate-300"
-                            href="#"
-                            >Privacidade</a
-                        >
-                    </div>
-                </div>
-            </div>
-        </footer>
-        <!-- END: MainFooter -->
+            <div class="equipment-card__footer"><h3>Notebooks</h3></div></a>
 
-        <script
-            src="assets/js/Pag-Principal/main.js"
-            defer
-        ></script>
-    </body>
+          <a href="Produtos-Locacao.html" aria-label="Ver produtos: Impressoras" class="equipment-card group">
+            ><div class="equipment-card__image">
+              <img src="assets/images/Impressora 1.webp" alt="Impressora multifuncional Epson EcoTank" class="object-contain">
+            </div>
+            <div class="equipment-card__footer"><h3>Impressoras</h3></div></a>
+          
+          <a href="Produtos-Locacao.html" aria-label="Ver produtos: Desktops" class="equipment-card group">
+            <div class="equipment-card__image">
+              <img src="assets/images/Desktop 1.webp" alt="Computador desktop corporativo" class="object-contain">
+            </div>
+            <div class="equipment-card__footer"><h3>Desktops</h3></div></a>
+        
+          <a href="Produtos-Locacao.html" aria-label="Ver produtos: MacBooks" class="equipment-card group">
+            <div class="equipment-card__image">
+              <img src="assets/images/Macbooks 1.webp" alt="Notebook MacBook" class="object-contain">
+            </div>
+            <div class="equipment-card__footer"><h3>MacBooks</h3></div></a>
+        </div>
+        <div class="equipment-catalog-cta">
+          <a href="Produtos-Locacao.html"></a>
+            Ver catálogo completo
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- END: AvailableEquipmentSection -->
+    <!-- BEGIN: BusinessBenefitsSection -->
+    <!-- Benefícios da assinatura para as empresas clientes. -->
+    <section class="py-24 bg-white" id="beneficios">
+      <div class="max-w-7xl mx-auto px-10 lg:px-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center max-w-6xl mx-auto">
+          <!-- Left: Benefits Bullet Points -->
+          <div class="lg:col-span-6">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-[#07182c] tracking-tight leading-tight mb-8">Benefícios para o<br>seu negócio</h2>
+            <div class="space-y-4">
+              <!-- Benefit 1 (Blue) -->
+              <div class="flex items-center gap-3.5">
+                <div class="w-6 h-6 rounded-full bg-[#006ce6] flex items-center justify-center shrink-0">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <span class="text-slate-700 font-semibold text-[15px]">Mais produtividade para o seu time</span>
+              </div>
+              <!-- Benefit 2 (Lime) -->
+              <div class="flex items-center gap-3.5">
+                <div class="w-6 h-6 rounded-full bg-[#8dc63f] flex items-center justify-center shrink-0">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <span class="text-slate-700 font-semibold text-[15px]">Tecnologia sempre atualizada</span>
+              </div>
+              <!-- Benefit 3 (Lime) -->
+              <div class="flex items-center gap-3.5">
+                <div class="w-6 h-6 rounded-full bg-[#8dc63f] flex items-center justify-center shrink-0">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <span class="text-slate-700 font-semibold text-[15px]">Sem preocupação com manutenção</span>
+              </div>
+              <!-- Benefit 4 (Blue) -->
+              <div class="flex items-center gap-3.5">
+                <div class="w-6 h-6 rounded-full bg-[#006ce6] flex items-center justify-center shrink-0">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <span class="text-slate-700 font-semibold text-[15px]">Flexibilidade para crescer com segurança</span>
+              </div>
+            </div>
+          </div>
+          <!-- Right: Stylized Custom Asymmetric Image Frame -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative flex items-center justify-center">
+              <img src="assets/images/benefits-professional.png" alt="Profissional utilizando notebook" class="w-full h-auto max-h-[440px] object-contain">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: BusinessBenefitsSection -->
+    <!-- BEGIN: CallToActionBanner -->
+    <!-- Chamada final para iniciar contato com a Dispor. -->
+    <section class="bg-[#07182c] py-14" id="contato">
+      <div class="max-w-7xl mx-auto px-10 lg:px-16">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+          <!-- Left: Hex Logo + Heading & Subtext -->
+          <div class="flex items-center gap-6 text-left">
+            <!-- Large Dispor Hex Emblem -->
+            <div class="w-16 h-16 shrink-0">
+              <img src="assets/images/logo-mark-white.png" alt="Dispor" class="w-full h-full object-contain">
+            </div>
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-1">Pronto para levar mais tecnologia para o seu negócio?</h3>
+              <p class="text-slate-400 text-sm">Fale com um especialista e encontre o plano ideal para sua empresa.</p>
+            </div>
+          </div>
+          <!-- Right: Lime Green CTA Button with rounded-lg -->
+          <div class="shrink-0">
+            <a class="inline-flex items-center justify-center bg-[#8dc63f] hover:bg-[#7eb336] text-[#07182c] font-bold text-sm px-8 py-3 rounded-lg transition-all shadow-md" href="#"> Fale com a Dispor </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- END: CallToActionBanner -->
+    <!-- BEGIN: MainFooter -->
+    <!-- Rodapé institucional com contatos e navegação complementar. -->
+    <footer class="bg-[#051324] border-t border-slate-800 text-white pt-16 pb-12" data-purpose="main-footer" id="rodape">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Footer Columns -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-slate-800">
+          <!-- Company Identity & Tagline -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex items-center gap-2">
+              <img src="assets/images/logo-mark-white.png" alt="Dispor Logo" class="w-8 h-8 object-contain">
+              <span class="text-2xl font-extrabold tracking-tight text-white">dispor</span>
+            </div>
+            <p class="text-slate-400 text-sm max-w-sm leading-relaxed">Assinaturas de equipamentos de tecnologia para empresas que querem ir mais longe.</p>
+            <div class="text-xs text-slate-400 pt-2">
+              <p>Atendimento corporativo no Grande Recife e região metropolitana.</p>
+            </div>
+          </div>
+          <!-- Navigation Links -->
+          <div class="lg:col-span-2 space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">NAVEGAÇÃO</h4>
+            <ul class="space-y-2 text-sm text-slate-400">
+              <li>
+                <a class="hover:text-brand-green transition-colors" href="#como-funciona">Como funciona</a>
+              </li>
+              <li>
+                <a class="hover:text-brand-green transition-colors" href="#equipamentos">Equipamentos</a>
+              </li>
+              <li>
+                <a class="hover:text-brand-green transition-colors" href="#beneficios">Benefícios</a>
+              </li>
+              <li>
+                <a class="hover:text-brand-green transition-colors" href="#contato">Contato</a>
+              </li>
+            </ul>
+          </div>
+          <!-- Corporate Links -->
+          <div class="lg:col-span-2 space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">EMPRESA</h4>
+            <ul class="space-y-2 text-sm text-slate-400">
+              <li>
+                <a class="hover:text-brand-green transition-colors" href="#">Sobre a Dispor</a>
+              </li>
+              <li>
+                <a class="hover:text-brand-green transition-colors" href="#">Sustentabilidade</a>
+              </li>
+              <li>
+                <a class="hover:text-brand-green transition-colors" href="#">Suporte</a>
+              </li>
+            </ul>
+          </div>
+          <!-- Social Icons Column -->
+          <div class="lg:col-span-3 space-y-3">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">SIGA A DISPOR</h4>
+            <div class="flex items-center gap-3 pt-1">
+              <!-- LinkedIn -->
+              <a aria-label="LinkedIn Dispor" class="w-10 h-10 rounded-full border border-slate-700 bg-slate-800/60 flex items-center justify-center text-slate-300 hover:bg-[#8ac63f] hover:text-slate-900 hover:border-[#8ac63f] transition-all" href="#">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                </svg>
+              </a>
+              <!-- Instagram -->
+              <a aria-label="Instagram Dispor" class="w-10 h-10 rounded-full border border-slate-700 bg-slate-800/60 flex items-center justify-center text-slate-300 hover:bg-[#8ac63f] hover:text-slate-900 hover:border-[#8ac63f] transition-all" href="#">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+                </svg>
+              </a>
+              <!-- WhatsApp Social -->
+              <a aria-label="WhatsApp Dispor" class="w-10 h-10 rounded-full border border-slate-700 bg-slate-800/60 flex items-center justify-center text-slate-300 hover:bg-[#8ac63f] hover:text-slate-900 hover:border-[#8ac63f] transition-all" href="https://wa.me/5581999999999" rel="noopener noreferrer" target="_blank">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24M8.53 7.33c-.16 0-.35.03-.5.3-.2.34-.78 1.05-.78 2.34 0 1.29.93 2.54 1.06 2.72.13.18 1.83 2.8 4.44 3.93.62.27 1.11.43 1.48.55.62.2 1.19.17 1.64.1.5-.07 1.54-.63 1.76-1.24.22-.61.22-1.13.15-1.24-.07-.11-.25-.18-.52-.31-.27-.14-1.61-.79-1.86-.88-.25-.09-.43-.14-.62.14-.18.27-.72.88-.88 1.06-.16.18-.33.2-.6.07-.27-.14-1.15-.42-2.18-1.34-.81-.72-1.35-1.61-1.51-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.31.41-.47.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.62-1.5-.85-2.06-.23-.54-.46-.47-.63-.48z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Copyright notice -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-300 gap-4">
+          <p>© 2025 Dispor Soluções Tecnológicas. Todos os direitos reservados.</p>
+          <div class="flex items-center gap-6">
+            <a class="hover:text-slate-300" href="#">Termos de Uso</a>
+            <a class="hover:text-slate-300" href="#">Privacidade</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- END: MainFooter -->
+
+    <script src="assets/js/Pag-Principal/main.js" defer></script>
+  </body>
 </html>

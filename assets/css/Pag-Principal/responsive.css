@@ -1,4 +1,4 @@
-/* Ajustes de layout para tablets e celulares. */
+/* Ajustes de navegação e composição para tablets e celulares. */
 @media (max-width: 1023px) {
     #hero .max-w-7xl {
         gap: 2rem;

@@ -7,9 +7,10 @@
     if (ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Revela o conteúdo principal; o rodapé fica fora do gatilho para nunca permanecer invisível no mobile.
     const revealTargets = [
         ...document.querySelectorAll(
-            "main > div > section:first-child, #categoryTabs, main > section, footer",
+            "main > div > section:first-child, #categoryTabs, main > section",
         ),
     ];
 
@@ -36,6 +37,7 @@
     });
 
     if (!reducedMotion) {
+        // O hover move o card e aproxima a imagem sem competir com a opacidade da entrada.
         document.querySelectorAll("#productCatalogGrid article").forEach((card) => {
             const image = card.querySelector("img");
             card.addEventListener("mouseenter", () => {
@@ -95,6 +97,7 @@
         });
     }
 
+    // API usada pelo catálogo para animar resultados, preços e paginação.
     window.DisporProductAnimations = {
         enterCards(elements) {
             const targets = Array.from(elements || []);
@@ -105,9 +108,8 @@
             }
             gsap.fromTo(
                 targets,
-                { autoAlpha: 0, y: 12, scale: 0.985 },
+                { y: 12, scale: 0.985 },
                 {
-                    autoAlpha: 1,
                     y: 0,
                     scale: 1,
                     duration: 0.36,
@@ -143,31 +145,6 @@
                 { width: 24, duration: 0.24, ease: "power2.out", overwrite: true },
             );
         },
-        openModal(overlay, panel) {
-            gsap.killTweensOf([overlay, panel]);
-            if (reducedMotion) {
-                gsap.set([overlay, panel], { clearProps: "all" });
-                return;
-            }
-            gsap.set(overlay, { autoAlpha: 0 });
-            gsap.set(panel, { autoAlpha: 0, y: 12, scale: 0.98 });
-            gsap.timeline()
-                .to(overlay, { autoAlpha: 1, duration: 0.2, ease: "power1.out" })
-                .to(
-                    panel,
-                    { autoAlpha: 1, y: 0, scale: 1, duration: 0.24, ease: "power3.out" },
-                    "<",
-                );
-        },
-        closeModal(overlay, panel, onComplete) {
-            gsap.killTweensOf([overlay, panel]);
-            if (reducedMotion) {
-                onComplete?.();
-                return;
-            }
-            gsap.timeline({ onComplete })
-                .to(panel, { autoAlpha: 0, y: 8, scale: 0.985, duration: 0.18, ease: "power2.in" })
-                .to(overlay, { autoAlpha: 0, duration: 0.18, ease: "power1.in" }, "<");
-        },
+
     };
 })();

@@ -1,4 +1,4 @@
-/* Pequenos ajustes de leitura e navegação sem alterar a composição original. */
+/* Ajustes de layout e legibilidade do catálogo em tablets e celulares. */
 /* Ajustes do header principal, reutilizado nesta página. */
 .main-nav {
     gap: clamp(14px, 0.9vw, 22px);
@@ -95,10 +95,6 @@
     }
     #productCatalogGrid h3 {
         white-space: normal;
-    }
-    #productDetailModal > div {
-        max-height: calc(100svh - 2rem);
-        overflow-y: auto;
     }
 }
 

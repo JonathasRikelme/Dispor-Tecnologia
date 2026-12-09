@@ -1,4 +1,5 @@
 /* Interações do catálogo de produtos Dispor. */
+// Preços por modalidade; a chave de cada produto corresponde ao data-product-key do HTML.
 const currentPrices = {
     haas: {
         "notebook-pro": {
@@ -7,18 +8,15 @@ const currentPrices = {
             suffix: ",00 /mês",
             label: "Assinatura mensal flexível",
         },
-        "notebook-essential": {
-            value: "149",
-            amount: 149,
-            suffix: ",00 /mês",
-            label: "Assinatura mensal flexível",
-        },
-        "notebook-inspiron": {
-            value: "Sob consulta",
-            amount: 0,
-            suffix: "",
-            label: "Preço sob consulta",
-        },
+        "notebook-essential": { value: "347", amount: 347, suffix: ",00 /mês · 36x", label: "Assinatura HaaS" },
+        "notebook-inspiron": { value: "289", amount: 289, suffix: ",00 /mês · 36x", label: "Assinatura HaaS" },
+        "notebook-inspiron-ultra9": { value: "779", amount: 779, suffix: ",00 /mês · 36x", label: "Assinatura HaaS" },
+        "epson-ecotank-l3250": { value: "69", amount: 69, suffix: ",00 /mês · 36x", label: "Assinatura HaaS" },
+        "macbook-air-m2-15": { value: "449", amount: 449, suffix: ",00 /mês · 36x", label: "Assinatura HaaS" },
+        "macbook-air-m3-13": { value: "469", amount: 469, suffix: ",00 /mês · 36x", label: "Assinatura HaaS" },
+        "macbook-air-m4": { value: "599", amount: 599, suffix: ",00 /mês · 36x", label: "Assinatura HaaS" },
+        "desktop-3green-3g016": { value: "139", amount: 139, suffix: ",00 /mês · 36x", label: "Assinatura HaaS" },
+        "desktop-3green-3g018": { value: "169", amount: 169, suffix: ",00 /mês · 36x", label: "Assinatura HaaS" },
         workstation: {
             value: "289",
             amount: 289,
@@ -82,18 +80,15 @@ const currentPrices = {
             suffix: ",00 à vista",
             label: "Aquisição direta corporativa",
         },
-        "notebook-essential": {
-            value: "3.650",
-            amount: 3650,
-            suffix: ",00 à vista",
-            label: "Aquisição direta corporativa",
-        },
-        "notebook-inspiron": {
-            value: "Sob consulta",
-            amount: 0,
-            suffix: "",
-            label: "Preço sob consulta",
-        },
+        "notebook-essential": { value: "5.400", amount: 5400, suffix: ",00 à vista", label: "Compra direta" },
+        "notebook-inspiron": { value: "4.499", amount: 4499, suffix: ",00 à vista", label: "Compra direta" },
+        "notebook-inspiron-ultra9": { value: "12.057", amount: 12057, suffix: ",00 à vista", label: "Compra direta" },
+        "epson-ecotank-l3250": { value: "999,99", amount: 999.99, suffix: " à vista", label: "Compra direta" },
+        "macbook-air-m2-15": { value: "6.699", amount: 6699, suffix: ",00 à vista", label: "Compra direta" },
+        "macbook-air-m3-13": { value: "6.999", amount: 6999, suffix: ",00 à vista", label: "Compra direta" },
+        "macbook-air-m4": { value: "9.252", amount: 9252, suffix: ",00 à vista", label: "Compra direta" },
+        "desktop-3green-3g016": { value: "2.006,39", amount: 2006.39, suffix: " à vista", label: "Compra direta" },
+        "desktop-3green-3g018": { value: "2.437", amount: 2437, suffix: ",00 à vista", label: "Compra direta" },
         workstation: {
             value: "7.990",
             amount: 7990,
@@ -157,12 +152,13 @@ const currentPrices = {
     },
 };
 
+// Rótulos e contagens apresentados no estado ativo das categorias.
 const categoryLabels = {
-    all: "Todos os Equipamentos (13 modelos)",
-    notebooks: "Notebooks (4 modelos)",
-    monitores: "Monitores (3 modelos)",
-    acessorios: "Acessórios & Headsets (3 modelos)",
-    docks: "Docks & Periféricos (3 modelos)",
+    all: "Todos os Equipamentos (9 modelos)",
+    notebooks: "Notebooks (3 modelos)",
+    impressoras: "Impressoras (1 modelo)",
+    desktops: "Desktops (2 modelos)",
+    macbooks: "MacBooks (3 modelos)",
 };
 
 const rangeSettings = {
@@ -188,13 +184,11 @@ const rangeSettings = {
 
 let currentCategory = "all";
 let currentMode = "haas";
-let lastFocusedCard = null;
 let searchTimer = null;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const searchInput = document.getElementById("catalogSearchInput");
 const priceRange = document.querySelector("[data-price-range]");
-const modal = document.getElementById("productDetailModal");
 const pagination = document.getElementById("productPagination");
 const productsPerPage = 9;
 let currentPage = 0;
@@ -301,8 +295,9 @@ function animatePriceChange(element) {
     window.DisporProductAnimations?.pulse(element);
 }
 
+// Sincroniza preços, controles de modalidade e filtragem dos cards.
 function setMode(mode) {
-    if (!currentPrices[mode] || mode === currentMode) return;
+    if (!currentPrices[mode]) return;
     currentMode = mode;
     setModeAppearance(mode);
 
@@ -313,6 +308,8 @@ function setMode(mode) {
         const value = card.querySelector(".price-value");
         const suffix = card.querySelector(".price-suffix");
         const label = card.querySelector(".price-mode-label");
+        const currency = card.querySelector(".price-currency");
+        if (currency) currency.hidden = product.amount === 0;
         if (value) value.textContent = product.value;
         if (suffix) suffix.textContent = product.suffix;
         if (label) label.textContent = product.label;
@@ -417,10 +414,11 @@ function renderPagination(matchingCards) {
     window.DisporProductAnimations?.enterCards(currentPageCards);
 }
 
+// Combina busca e filtros selecionados antes de atualizar contagem e paginação.
 function filterCards() {
     const normalizedSearch = normalizeText(searchInput?.value || "");
     const useCases = selectedUseCases();
-    const selectedPrice = Number(priceRange?.value || rangeSettings[currentMode].max);
+    const selectedPrice = priceRange ? Number(priceRange.value) : Infinity;
     const cards = Array.from(document.querySelectorAll("#productCatalogGrid article"));
     let visibleCount = 0;
 
@@ -456,6 +454,7 @@ function filterCards() {
     renderPagination(cards.filter((card) => !card.classList.contains("is-filtered-out")));
 }
 
+// Restaura os controles ao estado inicial sem recarregar a página.
 function resetFilters() {
     if (searchInput) searchInput.value = "";
     window.clearTimeout(searchTimer);
@@ -484,59 +483,7 @@ function resetFilters() {
     filterCards();
 }
 
-function openDetailModal(card) {
-    if (!modal || !card) return;
-    lastFocusedCard = card;
-
-    const title = card.querySelector("h3")?.textContent.trim() || "";
-    const specs = Array.from(card.querySelectorAll(".pt-1 span"))
-        .map((item) => item.textContent.trim())
-        .filter((item) => item && item !== "•")
-        .join(" • ");
-    const price = currentPrices[currentMode][card.dataset.productKey];
-
-    document.getElementById("modalProductTitle").textContent = title;
-    document.getElementById("modalProductDesc").textContent = specs || title;
-    document.getElementById("modalProductPrice").textContent = price
-        ? price.amount === 0
-            ? "Sob consulta"
-            : `R$ ${price.value}${price.suffix}`
-        : "Consulte a Dispor";
-    document.getElementById("modalWhatsAppLink").href =
-        `https://wa.me/5581999999999?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20detalhes%20sobre%20o%20${encodeURIComponent(title)}.`;
-
-    modal.classList.remove("hidden", "is-closing");
-    modal.classList.add("flex");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-is-open");
-    window.DisporProductAnimations?.openModal(modal, modal.querySelector(".modal-panel"));
-    modal.querySelector("[data-close-modal]")?.focus();
-}
-
-function closeDetailModal() {
-    if (!modal || modal.classList.contains("hidden") || modal.classList.contains("is-closing"))
-        return;
-    modal.classList.add("is-closing");
-    modal.setAttribute("aria-hidden", "true");
-
-    const finishClosing = () => {
-        modal.classList.add("hidden");
-        modal.classList.remove("flex", "is-closing");
-        document.body.classList.remove("modal-is-open");
-        lastFocusedCard?.focus();
-    };
-
-    if (window.DisporProductAnimations) {
-        window.DisporProductAnimations.closeModal(
-            modal,
-            modal.querySelector(".modal-panel"),
-            finishClosing,
-        );
-    } else {
-        finishClosing();
-    }
-}
-
+// Registra os eventos das abas, filtros, busca, preços e navegação dos cards.
 function bindControls() {
     pagination?.addEventListener("click", (event) => {
         const button = event.target.closest("[data-page-index]");
@@ -596,54 +543,28 @@ function bindControls() {
         filterCards();
     });
 
-    document.querySelectorAll("[data-close-modal]").forEach((button) => {
-        button.addEventListener("click", closeDetailModal);
-    });
+    document.querySelectorAll("#productCatalogGrid article").forEach((card) => {
+        const quoteLink = card.querySelector('a[href^="https://wa.me/"]');
+        if (!quoteLink) return;
 
-    modal?.addEventListener("click", (event) => {
-        if (event.target === modal) closeDetailModal();
-    });
-
-    modal?.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-            event.preventDefault();
-            closeDetailModal();
-            return;
-        }
-        if (event.key !== "Tab") return;
-
-        const focusable = Array.from(
-            modal.querySelectorAll(
-                'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-            ),
+        card.setAttribute("role", "link");
+        card.setAttribute(
+            "aria-label",
+            `Solicitar cotação para ${card.querySelector("h3")?.textContent.trim() || "este produto"}`,
         );
-        if (!focusable.length) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-        }
-    });
-
-    document.querySelectorAll("[data-open-details]").forEach((card) => {
-        const title = card.querySelector("h3")?.textContent.trim();
-        if (title) card.setAttribute("aria-label", `Ver detalhes de ${title}`);
+        card.tabIndex = 0;
         card.addEventListener("click", (event) => {
             if (event.target.closest("a, button, input, label")) return;
-            openDetailModal(card);
+            window.open(quoteLink.href, "_blank", "noopener,noreferrer");
         });
         card.addEventListener("keydown", (event) => {
             if (event.target !== card || !["Enter", " "].includes(event.key)) return;
             event.preventDefault();
-            openDetailModal(card);
+            window.open(quoteLink.href, "_blank", "noopener,noreferrer");
         });
     });
 }
 
+// Prepara os controles e aplica imediatamente os valores da modalidade inicial.
 bindControls();
-updateRangeForMode(currentMode, false);
-filterCards();
+setMode(currentMode);

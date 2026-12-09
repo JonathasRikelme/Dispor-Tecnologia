@@ -1,4 +1,4 @@
-/* Destaque do notebook principal na página inicial. */
+/* Composição do produto em destaque: imagem, dados e chamada para o catálogo. */
 .featured-product {
     padding: clamp(52px, 7vw, 96px) 24px;
     background: #f1f5f9;

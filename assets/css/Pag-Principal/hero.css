@@ -1,4 +1,4 @@
-/* Hero em tela inteira com imagem de fallback e vídeo carregado depois da página. */
+/* Hero em tela cheia, com vídeo progressivo e poster de fallback. */
 #hero.hero-fullscreen {
     position: relative;
     display: grid;

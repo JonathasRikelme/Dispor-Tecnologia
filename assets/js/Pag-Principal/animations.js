@@ -7,6 +7,7 @@
     if (ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Elementos que entram em cena conforme o usuário percorre a página.
     const revealTargets = [
         ...document.querySelectorAll(
             ".featured-product__container, .journey-step, #beneficios .grid > div, #contato > .max-w-7xl > .flex, #rodape",
@@ -35,6 +36,7 @@
         );
     });
 
+    // Anima os cards da grade em sequência quando a seção entra na tela.
     const equipmentCards = gsap.utils.toArray("#equipamentos .equipment-card");
     if (equipmentCards.length && !reducedMotion) {
         gsap.fromTo(

@@ -1,4 +1,4 @@
-/* Estados visuais e acessibilidade das interações do catálogo. */
+/* Estados de foco, transições, paginação e dimensões consistentes dos controles do catálogo. */
 #categoryTabs .category-tab,
 [data-pricing-mode],
 [data-processor-filter],
@@ -72,20 +72,6 @@
     outline-offset: 3px;
 }
 
-#productDetailModal.is-closing {
-    pointer-events: none;
-}
-
-body.modal-is-open {
-    overflow: hidden;
-}
-
-#productDetailModal [data-close-modal]:focus-visible,
-#productDetailModal a:focus-visible {
-    outline: 3px solid #0077e6;
-    outline-offset: 3px;
-}
-
 #catalogSearchInput:focus-visible,
 [data-price-range]:focus-visible,
 [data-category-filter]:focus-visible,
@@ -96,3 +82,46 @@ body.modal-is-open {
     outline: 2px solid rgb(0 119 230 / 50%);
     outline-offset: 2px;
 }
+
+.product-quote-button {
+    flex: 0 0 auto;
+    gap: 4px;
+    padding-inline: 8px;
+    font-size: clamp(10px, 0.85vw, 12px);
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.product-card-footer {
+    min-height: 112px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+}
+
+.product-card-footer .price-display-box {
+    min-height: 52px;
+}
+
+.product-card-footer .price-value {
+    font-size: clamp(17px, 1.5vw, 21px);
+    white-space: nowrap;
+}
+
+.product-card-footer .price-suffix {
+    white-space: nowrap;
+}
+
+.product-card-footer .product-quote-button {
+    width: 100%;
+    min-height: 36px;
+    justify-content: center;
+    font-size: 12px;
+}
+
+@media (max-width: 560px) {
+    .product-card-footer .price-value {
+        font-size: 24px;
+    }
+}
+

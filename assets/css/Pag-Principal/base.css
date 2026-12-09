@@ -1,4 +1,4 @@
-/* Cores da identidade visual original e comportamento global de navegação. */
+/* Tokens visuais, tipografia global e preferências de rolagem compartilhadas pela página principal. */
 :root {
     --brand-navy: #07182c;
     --brand-blue: #006ce6;

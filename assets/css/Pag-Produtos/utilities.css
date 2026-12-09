@@ -1,4 +1,4 @@
-/* Base equivalente ao reset do navegador anterior, agora em CSS local. */
+/* Reset e utilitários locais necessários para manter a base visual do catálogo. */
 *,
 *::before,
 *::after {

@@ -1,4 +1,4 @@
-/* Escala progressiva para Full HD, QHD, 4K e ultrawide. */
+/* Escala de espaçamento e tipografia para monitores a partir de 1024 px. */
 @media (min-width: 1024px) {
     :root {
         --desktop-gutter: clamp(40px, 4vw, 80px);

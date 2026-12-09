@@ -1,4 +1,4 @@
-/* Barra fixa e navegação principal. */
+/* Cabeçalho fixo, navegação principal e estados do menu compacto. */
 .site-header {
     position: sticky;
     z-index: 50;
