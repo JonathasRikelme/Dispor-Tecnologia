@@ -131,3 +131,109 @@
         scroll-behavior: auto !important;
     }
 }
+
+/* ==========================================================================
+   Catálogo a partir de 1920 px (tokens e cabeçalho: Pag-Principal/base.css e
+   header.css). Os seletores levam "main" para vencer o interactions.css, que
+   é carregado depois. Antes disso o conteúdo ficava preso em 1280 px; agora usa o
+   mesmo container do cabeçalho e as medidas em px viram rem para acompanhar
+   a escala do html.
+   ========================================================================== */
+@media (min-width: 1920px) {
+    /* Containers alinhados ao cabeçalho */
+    main .max-w-7xl,
+    #contato > .max-w-7xl {
+        width: var(--wide-container);
+        max-width: none;
+        padding-inline: var(--wide-pad);
+    }
+
+    /* Tipografia: os utilitários em px não escalavam e os menores ficavam ilegíveis */
+    main [class~="text-[10px]"] {
+        font-size: 0.8125rem;
+    }
+
+    main [class~="text-[11px]"] {
+        font-size: 0.875rem;
+    }
+
+    /* Linha de especificações do cartão: continua em uma linha; se não couber, quebra item a item */
+    main [class~="text-[11px]"][class~="gap-1.5"] {
+        flex-wrap: wrap;
+        row-gap: 0.125rem;
+        font-size: 0.8125rem;
+    }
+
+    main [class~="text-[11px]"][class~="gap-1.5"] > span {
+        white-space: nowrap;
+    }
+
+    main [class~="text-xs"],
+    footer [class~="text-xs"] {
+        font-size: 0.875rem;
+        line-height: 1.3rem;
+    }
+
+    main [class~="text-sm"],
+    footer [class~="text-sm"] {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
+
+    main h1[class] {
+        font-size: 2.25rem;
+        line-height: 1.2;
+    }
+
+    main section.bg-slate-50 h2 {
+        font-size: 2.25rem;
+        line-height: 1.2;
+    }
+
+    #faq h2 {
+        font-size: 1.875rem;
+        line-height: 1.25;
+    }
+
+    /* Cartões de produto */
+    main .product-card-footer {
+        min-height: 7rem;
+    }
+
+    main .product-card-footer .price-display-box {
+        min-height: 3.25rem;
+    }
+
+    main .product-card-footer .price-value {
+        font-size: 1.35rem;
+    }
+
+    main .product-card-footer .product-quote-button {
+        min-height: 2.5rem;
+        font-size: 0.875rem;
+    }
+
+    main .product-pagination {
+        gap: 0.65rem;
+        padding: 0.5rem 0 1.25rem;
+    }
+
+    main .product-pagination__dot {
+        width: 0.6rem;
+        height: 0.6rem;
+    }
+
+    main .product-pagination__dot[aria-current="page"] {
+        width: 1.5rem;
+    }
+
+    /* Rodapé */
+    footer img {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    footer .text-2xl {
+        font-size: 2rem;
+    }
+}

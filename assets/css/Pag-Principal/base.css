@@ -15,3 +15,33 @@ html {
         scroll-behavior: auto;
     }
 }
+
+/* ==========================================================================
+   Escala para Full HD, QHD, ultrawide e 4K (a partir de 1920 px).
+   Compartilhada pelas duas páginas; cada página aplica seus detalhes
+   no próprio arquivo responsivo.
+
+   - --ew é a "largura equivalente 16:9": em monitor ultrawide ela é limitada
+     pela altura, então 3440x1440 se comporta como 2560x1440.
+   - O font-size do html cresce de 16px (Full HD) até ~21px (QHD) e ~31px (4K).
+     Tudo que usa rem (Tailwind e as regras de 1920 px+) escala junto e mantém
+     a proporção.
+   - O crescimento é um pouco menor que o da tela (4K = 2x a largura do Full HD,
+     ~1,9x a escala), então o conteúdo ganha espaço em vez de só ser ampliado.
+   - Os textos menores (etiquetas, listas, rodapé) têm um piso próprio em rem
+     nos arquivos de cada página, para não ficarem pequenos nas telas grandes.
+   - O container é limitado em rem: não estica indefinidamente.
+   ========================================================================== */
+@media (min-width: 1920px) {
+    :root {
+        --ew: min(100vw, 177.78vh);
+        --header-height: 4.75rem;
+        --wide-container: min(90vw, 116rem);
+        --wide-pad: 4rem;
+        --wide-content: calc(var(--wide-container) - 2 * var(--wide-pad));
+    }
+
+    html {
+        font-size: clamp(16px, calc(16px + (var(--ew) - 1920px) * 0.0078), 34px);
+    }
+}

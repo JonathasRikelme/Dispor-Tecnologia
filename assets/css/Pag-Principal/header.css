@@ -39,3 +39,34 @@
 .site-header .header-inner {
     height: 100%;
 }
+
+/* Cabeçalho em monitores grandes: mesmo container do conteúdo e dimensões em rem. */
+@media (min-width: 1920px) {
+    .site-header .header-inner {
+        width: var(--wide-container);
+        max-width: none;
+        padding-inline: var(--wide-pad);
+    }
+
+    .site-header .header-inner > a img {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .site-header .header-inner > a span {
+        font-size: 2.1rem;
+    }
+
+    .site-header .main-nav {
+        gap: 1.5rem;
+        font-size: 1.125rem;
+    }
+
+    .site-header .header-inner > div > a {
+        min-height: 3.25rem;
+        padding: 1rem 1.75rem;
+        border-radius: 0.625rem;
+        font-size: 1.0625rem;
+        white-space: nowrap;
+    }
+}
